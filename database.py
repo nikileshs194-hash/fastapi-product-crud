@@ -1,10 +1,14 @@
-import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from dotenv import load_dotenv
+import os
 
-load_dotenv()
-
-db_url = os.getenv("DATABASE_URL", "postgresql://postgres:Nikilesh%402005@localhost:5432/fastapi_db")
-engine = create_engine(db_url)
-session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+db_url = os.getenv("DATABASE_URL")
+engine = create_engine(
+    db_url,
+    pool_pre_ping=True
+)
+session = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine
+)
